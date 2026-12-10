@@ -1,0 +1,35 @@
+{
+  "command": "rl_seeker_evaluate.py --model small_sc02_s0 --methods rl astar --loop-break 3 --handoff 0.95 --episodes 500 --seed-base 300000 --gif 5 --out test_sc02_s0_lb3_h095",
+  "map": "small",
+  "downsample": 1,
+  "model": "models/small_sc02_s0.zip",
+  "methods": [
+    "rl",
+    "astar"
+  ],
+  "episodes": 500,
+  "seed_base": 300000,
+  "gif_episodes": [
+    13,
+    88,
+    182,
+    319,
+    422
+  ],
+  "stochastic": false,
+  "sensor": {
+    "sensor_model": "gamma",
+    "source_gps": 300000.0,
+    "detector_area_cm2": 12.57,
+    "efficiency": 1.0,
+    "background_cps": 5.0,
+    "dwell_time_s": 1.0,
+    "detector_height_m": 0.3,
+    "wall_mu_per_cm": 0.2,
+    "attenuation": "exp"
+  },
+  "slam": false,
+  "success_radius": 0.2,
+  "loop_break": 3,
+  "handoff": 0.95
+}

@@ -1,0 +1,27 @@
+# environment / caches
+.venv/
+__pycache__/
+*.pyc
+runs/
+
+# local working files
+Claude outputs/
+paired_eval.py
+astar_variants.py
+docs/
+
+# results: only the final test goes to GitHub (tables and GIFs)
+results/*
+!results/test_sc02_s*_lb3_h095/
+
+# models: only the published pretrained models go to GitHub
+# (checkpoints, caches and intermediate experiments stay local)
+models/*
+!models/small_sc02_s*.zip
+!models/small_sc02_s*_config.json
+!models/small_sc02_s*_progress.csv
+!models/small_sc02_s*_progress.png
+!models/ros_sc02_s*.zip
+!models/ros_sc02_s*_config.json
+!models/ros_sc02_s*_progress.csv
+!models/ros_sc02_s*_progress.png

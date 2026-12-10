@@ -1,0 +1,8 @@
+# tested with Python 3.11
+numpy==2.4.6
+torch==2.15.0
+gymnasium==1.4.0
+stable-baselines3==2.9.2
+sb3-contrib==2.9.2
+matplotlib==3.11.2
+pillow==13.0.0

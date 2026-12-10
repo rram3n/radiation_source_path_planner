@@ -1,0 +1,27 @@
+Mean over each method's own successful runs (failures excluded, so a method with a lower success rate
+is averaged over a different, usually easier, set of episodes):
+method       success%  steps opt st  path m  opt m  ratio  locate approach mean blk revisit  turns  err m  ms/step    SPL
+rl              100.0   26.1   10.6   13.68   6.16   2.34    21.3      4.8      1.0     1.8   10.1   0.00     0.86  0.543
+astar           100.0   28.8   10.6   16.18   6.16   2.60    24.4      4.3      1.3     4.4   12.9   0.00     0.06  0.511
+
+Paired: the 500 of 500 episodes that every method solved (same episodes for all):
+method        steps opt st  path m  opt m  ratio      shorter than
+rl             26.1   10.6   13.68   6.16   2.34         astar 57%
+astar          28.8   10.6   16.18   6.16   2.60            rl 42%
+
+All 500 episodes vs astar (failures count: SPL 0, steps = episode limit), difference = method - astar, [95% bootstrap CI]:
+method       success%    SPL    dSPL           dSPL CI  steps  dsteps         dsteps CI  fewer steps
+rl              100.0  0.543  +0.032   [+0.011,+0.054]   26.1    -2.6       [-4.3,-0.9]          50%
+astar           100.0  0.511  +0.000   [+0.000,+0.000]   28.8    +0.0       [+0.0,+0.0]           0%
+
+steps, path: the robot's moves and metres. opt st, opt m: moves and metres of the shortest path from the
+          start to the source on the true map (the ideal path in the GIFs). ratio: path / opt (1.00 = ideal).
+locate: steps until the most likely cell is within the success radius of the source (search phase);
+          approach: steps from locate to reaching the source (approach phase). turns: heading changes.
+all runs: mean blk (steps with the belief mean inside an obstacle), revisit, err (median final error),
+          ms/step (decision time per step), SPL (see below).
+shorter than: % of paired episodes where this method's path was shorter (ties count for neither).
+SPL: success weighted by path length, mean over all episodes of
+          success * opt / max(path, opt); 1 = ideal path every time, a failure scores 0.
+fewer steps: % of episodes where this method needed fewer steps than the baseline.
+A difference is significant when its CI does not contain 0.
