@@ -24,6 +24,7 @@ Symbols:
 
 | Symbol | Meaning |
 |---|---|
+| Green dashed line | Ideal path: the shortest path from the robot's start to the true source, on the true map |
 | Red square | Start |
 | Blue line, blue circle | Robot path, robot |
 | Green x | True source |
@@ -66,7 +67,7 @@ z ~ Poisson(lambda)
 
 This combines:
 - inverse-square falloff and Poisson counting noise (as in Proctor et al. 2021)
-- attenuation through walls, where `L` is the wall thickness on the straight line from source to detector, ray-cast on the full-resolution map (as in Bandstra et al. 2021)
+- attenuation through walls, where `L` is the wall thickness on the straight line from source to detector (as in Bandstra et al. 2021). It is measured on the full-resolution map by sampling 256 points along the line: `L = fraction of points inside walls x line length`. The values for every pair of cells are computed once and cached in `models/cache/`
 
 | Parameter | Value |
 |---|---|
@@ -195,7 +196,7 @@ Add `-h` to any script for all options: sensor parameters, reward weights, PPO s
 - **SLAM mode:** train the RL policy on random maps and compare it with A\* + SLAM on maps it hasn't seen.
 - **Safety nets:** the loop breaker and hand-off are small but still needed for 100% success. More hard-episode training or a recurrent policy could remove them.
 - **Realism:** continuous motion, a real detector response, background that varies with position, and more than one source.
-- **Seeds:** results come from two training seeds. Three or more would tighten the confidence intervals.
+- **Tuning:** the training curves level off after about 500k steps, so most of the later training adds little. The schedule, reward weights and PPO settings could be refined further, for a better policy in less training time.
 
 ## References
 
